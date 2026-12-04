@@ -140,16 +140,16 @@ export default function Hero() {
         </div>
 
         {/* o espaço entre as duas linhas é o que dá o nome acessível correcto */}
-        <h1 id="hero-titulo" className="fx-in font-display leading-[0.84] tracking-tight" style={{ animationDelay: "0.25s" }}>
+        <h1 id="hero-titulo" className="fx-in font-display leading-[0.9] tracking-tight" style={{ animationDelay: "0.25s" }}>
           <span className="block bg-gradient-to-b from-white via-white to-neon-pink bg-clip-text text-[14vw] text-transparent drop-shadow-[0_0_26px_rgba(255,46,136,.4)] md:text-[clamp(56px,8.5vw,160px)]">
             NATAL
           </span>{" "}
           <span className="-mt-[1.2vw] block text-[14vw] text-outline md:-mt-[0.8vw] md:text-[clamp(56px,8.5vw,160px)]">NA VICE</span>
         </h1>
 
-        <p className="fx-in relative mt-5 max-w-md text-sm leading-relaxed text-zinc-300/90 sm:text-base" style={{ animationDelay: "0.4s" }}>
+        <p className="fx-in relative mt-7 max-w-md text-sm leading-relaxed text-zinc-300/90 sm:text-base" style={{ animationDelay: "0.4s" }}>
           A cidade vestiu-se de neon e o velhinho voltou ao jogo. Uma noite, zero hipóteses de
-          ficar em casa. <span className="font-bold text-neon-gold">24 de Dezembro, 20h00</span> — aparece na Vice.
+          ficar em casa. <span className="whitespace-nowrap font-bold text-neon-gold">24 de Dezembro, 20h00</span> — aparece na Vice.
         </p>
 
         <div className="fx-in relative mt-6 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row" style={{ animationDelay: "0.55s" }}>
