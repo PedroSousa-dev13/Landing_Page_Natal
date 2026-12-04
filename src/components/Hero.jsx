@@ -24,9 +24,11 @@ export default function Hero() {
   const yMid = useTransform(p, [0, 1], [0, -300]);
   const yProps = useTransform(p, [0, 1], [0, -420]);
   const yGround = useTransform(p, [0, 1], [0, -520]);
-  const yTitle = useTransform(p, [0, 1], [0, -140]);
+  const yTitle = useTransform(p, [0, 1], [0, -90]);
   const yMoon = useTransform(p, [0, 1], [0, 90]);
-  const fade = useTransform(p, [0, 0.7], [1, 0]);
+  /* o conteúdo desaparece cedo: a partir de ~1/4 do hero já não se mistura
+     com a rua nem com os edifícios que sobem por baixo */
+  const fade = useTransform(p, [0, 0.28], [1, 0]);
   const scaleBg = useTransform(p, [0, 1], [1, 1.12]);
 
   /* parallax de rato */
@@ -69,14 +71,14 @@ export default function Hero() {
           Máscara radial com o centro transparente: a foto só se vê na
           periferia e deixa o céu limpo atrás do título — antes cobria tudo
           como um véu e a palmeira competia com o texto. */}
-      <motion.div style={{ y: yPhotoA, x: xPhotoA }} className="absolute inset-x-0 top-0 h-[62%] opacity-[0.5]">
+      <motion.div style={{ y: yPhotoA, x: xPhotoA }} className="absolute inset-x-0 top-0 h-[62%] opacity-[0.38]">
         <Image
           src={withBase("/img/palm-neon.jpg")}
           alt=""
           fill
           sizes="100vw"
           priority
-          className="object-cover object-center [mask-image:radial-gradient(64%_58%_at_50%_44%,transparent_38%,black_82%)]"
+          className="object-cover object-center [mask-image:radial-gradient(64%_58%_at_50%_44%,transparent_48%,black_88%)]"
         />
       </motion.div>
 
@@ -90,7 +92,7 @@ export default function Hero() {
       </motion.div>
 
       {/* ── camada 2 · skyline vetorial distante ── */}
-      <motion.div style={{ y: yFar, x: xFar }} className="absolute inset-x-0 bottom-0 h-[44%]">
+      <motion.div style={{ y: yFar, x: xFar }} className="absolute inset-x-0 bottom-0 h-[38%]">
         <SkylineFar className="h-full w-full" />
       </motion.div>
 
@@ -107,17 +109,17 @@ export default function Hero() {
       </motion.div>
 
       {/* ── camada 4 · skyline média com um sinal de neon ── */}
-      <motion.div style={{ y: yMid, x: xMid }} className="absolute inset-x-0 bottom-0 h-[34%]">
+      <motion.div style={{ y: yMid, x: xMid }} className="absolute inset-x-0 bottom-0 h-[29%]">
         <SkylineMid className="h-full w-full" />
       </motion.div>
 
       {/* ── camada 5 · props da rua ── */}
-      <motion.div style={{ y: yProps, x: xProps }} className="absolute inset-x-0 bottom-0 h-[20%]">
+      <motion.div style={{ y: yProps, x: xProps }} className="absolute inset-x-0 bottom-0 h-[16%]">
         <StreetProps className="h-full w-full" />
       </motion.div>
 
       {/* ── camada 6 · primeiro plano: neve ── */}
-      <motion.div style={{ y: yGround, x: xProps }} className="absolute inset-x-0 bottom-0 h-[13%]">
+      <motion.div style={{ y: yGround, x: xProps }} className="absolute inset-x-0 bottom-0 h-[10%]">
         <SnowDrift className="h-full w-full" />
       </motion.div>
 
@@ -131,7 +133,7 @@ export default function Hero() {
       <motion.div style={{ y: yTitle, x: xTitle, opacity: fade }} className="absolute inset-x-0 top-0 z-10 flex flex-col items-center px-5 pt-[max(10svh,84px)] text-center">
         {/* mancha escura atrás do texto para leitura limpa — justa ao bloco,
             já não cobre a rua nem os edifícios */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(46%_38%_at_50%_40%,rgba(2,3,8,0.82)_0%,rgba(2,3,8,0.5)_55%,transparent_100%)]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(58%_52%_at_50%_40%,rgba(2,3,8,0.92)_0%,rgba(2,3,8,0.66)_55%,transparent_100%)]" />
 
         <div className="fx-in relative mb-3 flex items-center gap-3 rounded-full border border-neon-pink/60 bg-black/50 px-4 py-1.5 backdrop-blur-sm sm:mb-5" style={{ animationDelay: "0.15s" }}>
           <Star className="h-3 w-3 text-neon-gold" />
