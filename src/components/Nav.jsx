@@ -92,7 +92,7 @@ export default function Nav() {
     <>
       <motion.header
         className={`animate-nav-in fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled ? "border-b border-white/10 bg-ink/80 py-3 backdrop-blur-xl" : "py-5"
+          scrolled ? "border-b border-white/10 bg-ink/90 py-3" : "py-5"
         }`}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8" aria-label="Navegação principal">

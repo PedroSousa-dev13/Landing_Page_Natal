@@ -19,7 +19,7 @@ export default function SnowCanvas({ density = 1, z = 30 }) {
     let running = true;
     const mouse = { x: -9999, y: -9999 };
     /* limites a 2x: acima disso o custo sobe e a diferença não se vê */
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const rand = (a, b) => a + Math.random() * (b - a);
 

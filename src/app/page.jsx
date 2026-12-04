@@ -36,7 +36,7 @@ export default function Home() {
       </main>
 
       <Footer />
-      <SnowCanvas density={0.5} z={30} />
+      <SnowCanvas density={0.35} z={30} />
     </>
   );
 }

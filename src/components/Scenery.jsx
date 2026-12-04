@@ -13,12 +13,13 @@ function prng(seed) {
 
 export function Stars({ className = "" }) {
   const r = prng(1337);
-  const stars = Array.from({ length: 120 }, () => ({
+  /* estáticas de propósito: 120 círculos a animar opacidade individualmente
+     eram dos maiores custos de pintura da página */
+  const stars = Array.from({ length: 60 }, () => ({
     x: r() * 100,
     y: r() * 60,
     s: r() * 0.35 + 0.12,
     o: r() * 0.7 + 0.15,
-    d: r() * 5,
   }));
   return (
     <svg className={className} viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -30,8 +31,6 @@ export function Stars({ className = "" }) {
           r={st.s}
           fill="#ffffff"
           opacity={st.o}
-          className="animate-glow"
-          style={{ animationDelay: `${st.d}s` }}
         />
       ))}
     </svg>

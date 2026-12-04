@@ -38,7 +38,12 @@ export default function Cursor() {
       ry += (my - ry) * 0.16;
       dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
       ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(loop);
+      /* pára quando o anel alcança o rato — nada de rAF eterno em idle */
+      raf = Math.abs(mx - rx) > 0.5 || Math.abs(my - ry) > 0.5 ? requestAnimationFrame(loop) : 0;
+    };
+
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
     };
 
     const onMove = (e) => {
@@ -51,16 +56,18 @@ export default function Cursor() {
         ring.style.height = hover ? "56px" : "34px";
         ring.style.borderColor = hover ? "rgba(255,209,102,.9)" : "rgba(41,231,255,.7)";
       }
+      kick();
     };
 
     const onLeave = () => {
       mx = -100;
       my = -100;
+      kick();
     };
 
     window.addEventListener("mousemove", onMove);
     document.addEventListener("mouseleave", onLeave);
-    loop();
+    kick();
 
     return () => {
       cancelAnimationFrame(raf);
