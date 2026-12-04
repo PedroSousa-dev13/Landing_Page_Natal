@@ -84,7 +84,7 @@ export default function Hero() {
       </motion.div>
 
       {/* ── camada 2 · skyline vetorial distante ── */}
-      <motion.div style={{ y: yFar, x: xFar }} className="absolute inset-x-0 bottom-0 h-[48%]">
+      <motion.div style={{ y: yFar, x: xFar }} className="absolute inset-x-0 bottom-0 h-[44%]">
         <SkylineFar className="h-full w-full" />
       </motion.div>
 
@@ -101,12 +101,12 @@ export default function Hero() {
       </motion.div>
 
       {/* ── camada 4 · skyline média com um sinal de neon ── */}
-      <motion.div style={{ y: yMid, x: xMid }} className="absolute inset-x-0 bottom-0 h-[40%]">
+      <motion.div style={{ y: yMid, x: xMid }} className="absolute inset-x-0 bottom-0 h-[34%]">
         <SkylineMid className="h-full w-full" />
       </motion.div>
 
       {/* ── camada 5 · props da rua ── */}
-      <motion.div style={{ y: yProps, x: xProps }} className="absolute inset-x-0 bottom-0 h-[24%]">
+      <motion.div style={{ y: yProps, x: xProps }} className="absolute inset-x-0 bottom-0 h-[20%]">
         <StreetProps className="h-full w-full" />
       </motion.div>
 
@@ -119,12 +119,15 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
       <div className="absolute inset-0 vignette" />
 
-      {/* ── conteúdo ── */}
-      <motion.div style={{ y: yTitle, x: xTitle, opacity: fade }} className="absolute inset-0 z-10 flex flex-col items-center justify-center px-5 text-center">
-        {/* mancha escura atrás do texto para leitura limpa */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(52%_42%_at_50%_52%,rgba(2,3,8,0.88)_0%,rgba(2,3,8,0.55)_55%,transparent_100%)]" />
+      {/* ── conteúdo ──
+          Ancorado ao topo: a rua, os edifícios e a palmeira ficam livres
+          na metade inferior — o texto deixa de se sobrepor a eles. */}
+      <motion.div style={{ y: yTitle, x: xTitle, opacity: fade }} className="absolute inset-x-0 top-0 z-10 flex flex-col items-center px-5 pt-[max(10svh,84px)] text-center">
+        {/* mancha escura atrás do texto para leitura limpa — justa ao bloco,
+            já não cobre a rua nem os edifícios */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(46%_38%_at_50%_40%,rgba(2,3,8,0.82)_0%,rgba(2,3,8,0.5)_55%,transparent_100%)]" />
 
-        <div className="fx-in relative mb-5 flex items-center gap-3 rounded-full border border-neon-pink/60 bg-black/50 px-4 py-1.5 backdrop-blur-sm sm:mb-7" style={{ animationDelay: "0.15s" }}>
+        <div className="fx-in relative mb-3 flex items-center gap-3 rounded-full border border-neon-pink/60 bg-black/50 px-4 py-1.5 backdrop-blur-sm sm:mb-5" style={{ animationDelay: "0.15s" }}>
           <Star className="h-3 w-3 text-neon-gold" />
           <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-neon-pink sm:text-[11px]">O assalto final de 2026</span>
           <Star className="h-3 w-3 text-neon-gold" />
@@ -132,18 +135,18 @@ export default function Hero() {
 
         {/* o espaço entre as duas linhas é o que dá o nome acessível correcto */}
         <h1 id="hero-titulo" className="fx-in font-display leading-[0.84] tracking-tight" style={{ animationDelay: "0.25s" }}>
-          <span className="block bg-gradient-to-b from-white via-white to-neon-pink bg-clip-text text-[19vw] text-transparent drop-shadow-[0_0_26px_rgba(255,46,136,.4)] md:text-[12.5vw]">
+          <span className="block bg-gradient-to-b from-white via-white to-neon-pink bg-clip-text text-[14vw] text-transparent drop-shadow-[0_0_26px_rgba(255,46,136,.4)] md:text-[clamp(56px,8.5vw,160px)]">
             NATAL
           </span>{" "}
-          <span className="-mt-[1.2vw] block text-[19vw] text-outline md:-mt-[0.8vw] md:text-[12.5vw]">NA VICE</span>
+          <span className="-mt-[1.2vw] block text-[14vw] text-outline md:-mt-[0.8vw] md:text-[clamp(56px,8.5vw,160px)]">NA VICE</span>
         </h1>
 
-        <p className="fx-in relative mt-7 max-w-md text-sm leading-relaxed text-zinc-300/90 sm:text-base" style={{ animationDelay: "0.4s" }}>
+        <p className="fx-in relative mt-5 max-w-md text-sm leading-relaxed text-zinc-300/90 sm:text-base" style={{ animationDelay: "0.4s" }}>
           A cidade vestiu-se de neon e o velhinho voltou ao jogo. Uma noite, zero hipóteses de
           ficar em casa. <span className="font-bold text-neon-gold">24 de Dezembro, 20h00</span> — aparece na Vice.
         </p>
 
-        <div className="fx-in relative mt-9 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row" style={{ animationDelay: "0.55s" }}>
+        <div className="fx-in relative mt-6 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row" style={{ animationDelay: "0.55s" }}>
           <a
             href="#lista"
             data-cursor
