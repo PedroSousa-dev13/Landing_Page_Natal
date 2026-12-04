@@ -424,3 +424,12 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+## --- Next.js ---
+# build output (regenerado por 'next build' / 'next dev')
+.next/
+/out/
+# dependencias (ja coberto por node_modules/, explicito para clareza)
+/.pnp
+*.tsbuildinfo
+next-env.d.ts
