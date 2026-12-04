@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight, Star } from "./Icons";
-import { Moon, SkylineFar, SkylineMid, SnowDrift, Stars, StreetProps } from "./Scenery";
+import { Moon, SkylineMid, Stars } from "./Scenery";
 import { withBase } from "../lib/img";
 
 export default function Hero() {
@@ -17,28 +17,24 @@ export default function Hero() {
   const p = useTransform(scrollYProgress, (v) => (reduce ? 0 : v));
   const m = useTransform(mx, (v) => (reduce ? 0 : v));
 
-  /* parallax de scroll — cada camada desloca a ritmos diferentes */
-  const yPhotoA = useTransform(p, [0, 1], [0, -70]);
-  const yFar = useTransform(p, [0, 1], [0, -130]);
-  const yPhotoB = useTransform(p, [0, 1], [0, -210]);
-  const yMid = useTransform(p, [0, 1], [0, -300]);
-  const yProps = useTransform(p, [0, 1], [0, -420]);
-  const yGround = useTransform(p, [0, 1], [0, -520]);
-  const yTitle = useTransform(p, [0, 1], [0, -90]);
-  const yMoon = useTransform(p, [0, 1], [0, 90]);
+  /* parallax de scroll — ritmos diferentes, mas curtos: as camadas nunca se
+     afastam o suficiente para deixar buracos ou invadir o texto */
+  const yPhotoA = useTransform(p, [0, 1], [0, -26]);
+  const yPhotoB = useTransform(p, [0, 1], [0, -64]);
+  const yMid = useTransform(p, [0, 1], [0, -92]);
+  const yTitle = useTransform(p, [0, 1], [0, -80]);
+  const yMoon = useTransform(p, [0, 1], [0, 34]);
   /* o conteúdo desaparece cedo: a partir de ~1/4 do hero já não se mistura
      com a rua nem com os edifícios que sobem por baixo */
   const fade = useTransform(p, [0, 0.28], [1, 0]);
   const scaleBg = useTransform(p, [0, 1], [1, 1.12]);
 
   /* parallax de rato */
-  const xPhotoA = useTransform(m, (v) => v * -14);
-  const xFar = useTransform(m, (v) => v * -26);
-  const xPhotoB = useTransform(m, (v) => v * -42);
-  const xMid = useTransform(m, (v) => v * -62);
-  const xProps = useTransform(m, (v) => v * -95);
-  const xMoon = useTransform(m, (v) => v * -18);
-  const xTitle = useTransform(m, (v) => v * -12);
+  const xPhotoA = useTransform(m, (v) => v * -8);
+  const xPhotoB = useTransform(m, (v) => v * -12);
+  const xMid = useTransform(m, (v) => v * -16);
+  const xMoon = useTransform(m, (v) => v * -8);
+  const xTitle = useTransform(m, (v) => v * -6);
 
   /* A caixa do hero só muda com a janela, não com o scroll — medir uma vez
      por resize evita getBoundingClientRect a cada movimento do rato. */
@@ -91,12 +87,7 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* ── camada 2 · skyline vetorial distante ── */}
-      <motion.div style={{ y: yFar, x: xFar }} className="absolute inset-x-0 bottom-0 h-[38%]">
-        <SkylineFar className="h-full w-full" />
-      </motion.div>
-
-      {/* ── camada 3 · foto: rua nocturna ── */}
+      {/* ── camada 2 · foto: rua nocturna ── */}
       <motion.div style={{ y: yPhotoB, x: xPhotoB }} className="absolute inset-x-0 bottom-0 h-[46%] opacity-95">
         <Image
           src={withBase("/img/hero.jpg")}
@@ -108,19 +99,9 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* ── camada 4 · skyline média com um sinal de neon ── */}
+      {/* ── camada 3 · skyline média com um sinal de neon ── */}
       <motion.div style={{ y: yMid, x: xMid }} className="absolute inset-x-0 bottom-0 h-[29%]">
         <SkylineMid className="h-full w-full" />
-      </motion.div>
-
-      {/* ── camada 5 · props da rua ── */}
-      <motion.div style={{ y: yProps, x: xProps }} className="absolute inset-x-0 bottom-0 h-[16%]">
-        <StreetProps className="h-full w-full" />
-      </motion.div>
-
-      {/* ── camada 6 · primeiro plano: neve ── */}
-      <motion.div style={{ y: yGround, x: xProps }} className="absolute inset-x-0 bottom-0 h-[10%]">
-        <SnowDrift className="h-full w-full" />
       </motion.div>
 
       {/* ── sombras ── */}
