@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight, Star } from "./Icons";
 import { Moon, SkylineFar, SkylineMid, SnowDrift, Stars, StreetProps } from "./Scenery";
+import { withBase } from "../lib/img";
 
 export default function Hero() {
   const ref = useRef(null);
@@ -74,7 +75,7 @@ export default function Hero() {
       {/* ── camada 1 · foto: cidade ao fundo com palmeiras ── */}
       <motion.div style={{ y: yPhotoA, x: xPhotoA }} className="absolute inset-x-0 top-0 h-[62%] opacity-[0.62]">
         <Image
-          src="/img/palm-neon.jpg"
+          src={withBase("/img/palm-neon.jpg")}
           alt=""
           fill
           sizes="100vw"
@@ -91,7 +92,7 @@ export default function Hero() {
       {/* ── camada 3 · foto: rua nocturna ── */}
       <motion.div style={{ y: yPhotoB, x: xPhotoB }} className="absolute inset-x-0 bottom-0 h-[46%] opacity-95">
         <Image
-          src="/img/hero.jpg"
+          src={withBase("/img/hero.jpg")}
           alt=""
           fill
           sizes="100vw"

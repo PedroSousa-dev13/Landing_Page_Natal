@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Snowflake } from "./Icons";
 import Reveal from "./Reveal";
+import { withBase } from "../lib/img";
 
 /* A altura de cada peça vem da linha da grelha — nunca de um aspect-ratio.
    Com auto-rows-[120px] e aspect-square os cartões ficavam com 204px de
@@ -46,7 +47,7 @@ export default function Gallery() {
           {SHOTS.map((s, i) => (
             <Reveal key={s.img} as="figure" delay={(i % 4) * 0.08} y={30} className={`group relative overflow-hidden rounded-lg border border-white/10 ${s.span}`}>
               <Image
-                src={s.img}
+                src={withBase(s.img)}
                 alt={s.alt}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 26vw, 25vw"

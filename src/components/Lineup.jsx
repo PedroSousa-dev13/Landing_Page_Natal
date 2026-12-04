@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { Snowflake, Star } from "./Icons";
 import Reveal from "./Reveal";
+import { withBase } from "../lib/img";
 
 const CREW = [
   {
@@ -107,7 +108,7 @@ function Card({ c, i }) {
       >
         <div className="relative aspect-[3/4] overflow-hidden">
           <Image
-            src={c.img}
+            src={withBase(c.img)}
             alt={c.alt}
             fill
             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 24vw"
@@ -146,7 +147,7 @@ export default function Lineup() {
   return (
     <section id="lineup" aria-labelledby="lineup-titulo" className="section relative overflow-hidden bg-ink-2 py-24 sm:py-32">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon-pink/50 to-transparent" />
-      <div className="pointer-events-none absolute -right-20 top-24 select-none font-display text-[22vw] leading-none text-white/[0.03]">
+      <div className="pointer-events-none absolute inset-x-0 top-24 select-none text-center font-display text-[22vw] leading-none text-white/[0.03]">
         LINEUP
       </div>
 

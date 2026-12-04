@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Snowflake } from "./Icons";
 import Reveal from "./Reveal";
+import { withBase } from "../lib/img";
 
 const BEATS = [
   {
@@ -40,7 +41,7 @@ export default function Story() {
         <div className="relative mx-auto h-[420px] w-full max-w-md sm:h-[520px]">
           <motion.div style={{ y: yA }} className="absolute left-0 top-0 w-[58%] -rotate-2 overflow-hidden rounded-lg border border-white/10 shadow-2xl">
             <Image
-              src="/img/street-neon.jpg"
+              src={withBase("/img/street-neon.jpg")}
               alt="Rua da cidade com luzes de neon"
               width={640}
               height={800}
@@ -50,7 +51,7 @@ export default function Story() {
           </motion.div>
           <motion.div style={{ y: yB }} className="absolute bottom-0 right-0 w-[52%] rotate-2 overflow-hidden rounded-lg border border-white/10 shadow-2xl">
             <Image
-              src="/img/snowman-street.jpg"
+              src={withBase("/img/snowman-street.jpg")}
               alt="Boneco de neve na rua com luzes de Natal"
               width={640}
               height={800}
@@ -60,7 +61,7 @@ export default function Story() {
           </motion.div>
           <motion.div style={{ y: yC }} className="absolute bottom-[16%] left-[26%] w-[34%] rotate-1 overflow-hidden rounded-lg border-2 border-neon-gold/60 shadow-[0_0_40px_rgba(255,209,102,.25)]">
             <Image
-              src="/img/neongift.jpg"
+              src={withBase("/img/neongift.jpg")}
               alt="Caixa de prenda em neon"
               width={480}
               height={480}

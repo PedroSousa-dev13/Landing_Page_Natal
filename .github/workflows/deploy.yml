@@ -29,7 +29,12 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run build
+      - name: Build static export
+        run: npm run build
+        env:
+          # next/image em exportação estática não aplica o basePath sozinho —
+          # as imagens precisam deste prefixo para resolver sob /<repo>/ no Pages
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
