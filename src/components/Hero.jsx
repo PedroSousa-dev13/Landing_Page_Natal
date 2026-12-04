@@ -65,23 +65,28 @@ export default function Hero() {
       <motion.div style={{ scale: scaleBg }} className="absolute inset-0 bg-[radial-gradient(125%_95%_at_50%_-10%,#16224d_0%,#0a0f26_42%,#04050a_100%)]" />
       <Stars className="absolute inset-0 h-full w-full opacity-70" />
 
-      {/* ── lua ── */}
-      <motion.div style={{ x: xMoon }} className="absolute right-[12%] top-[7%] w-[22vw] max-w-[290px] min-w-[150px]">
-        <motion.div style={{ y: yMoon }} className="animate-floaty">
-          <Moon className="h-full w-full" />
-        </motion.div>
-      </motion.div>
-
-      {/* ── camada 1 · foto: cidade ao fundo com palmeiras ── */}
-      <motion.div style={{ y: yPhotoA, x: xPhotoA }} className="absolute inset-x-0 top-0 h-[62%] opacity-[0.62]">
+      {/* ── camada 1 · foto: palmeira a emoldurar os bordos ──
+          Máscara radial com o centro transparente: a foto só se vê na
+          periferia e deixa o céu limpo atrás do título — antes cobria tudo
+          como um véu e a palmeira competia com o texto. */}
+      <motion.div style={{ y: yPhotoA, x: xPhotoA }} className="absolute inset-x-0 top-0 h-[62%] opacity-[0.5]">
         <Image
           src={withBase("/img/palm-neon.jpg")}
           alt=""
           fill
           sizes="100vw"
           priority
-          className="object-cover object-center [mask-image:linear-gradient(to_bottom,black_35%,transparent_95%)]"
+          className="object-cover object-center [mask-image:radial-gradient(64%_58%_at_50%_44%,transparent_38%,black_82%)]"
         />
+      </motion.div>
+
+      {/* ── lua ──
+          Depois da foto: antes vinha primeiro no DOM e a palmeira era
+          pintada por cima dela, deixando a lua fantasma. */}
+      <motion.div style={{ x: xMoon }} className="absolute right-[16%] top-[5%] w-[22vw] max-w-[290px] min-w-[150px]">
+        <motion.div style={{ y: yMoon }} className="animate-floaty">
+          <Moon className="h-full w-full" />
+        </motion.div>
       </motion.div>
 
       {/* ── camada 2 · skyline vetorial distante ── */}
