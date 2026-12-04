@@ -15,7 +15,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE_URL = "https://natal-na-vice.example";
+const SITE_URL = "https://pedrosousa-dev13.github.io/Landing_Page_Natal";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
